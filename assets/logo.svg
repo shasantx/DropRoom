@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <radialGradient id="amberGlow" cx="50%" cy="25%" r="65%">
+      <stop offset="0%" stop-color="#FFB800" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#05060A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#11131B"/>
+      <stop offset="100%" stop-color="#05060A"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="244" height="244" rx="58" fill="url(#bg)" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="6" y="6" width="244" height="244" rx="58" fill="url(#amberGlow)"/>
+  <!-- Viewfinder brackets -->
+  <path d="M58 96 L58 68 Q58 58 68 58 L96 58" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M160 58 L188 58 Q198 58 198 68 L198 96" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 160 L58 188 Q58 198 68 198 L96 198" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M160 198 L188 198 Q198 198 198 188 L198 160" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shutter Amber Ring & Core -->
+  <circle cx="128" cy="128" r="36" stroke="#FFB800" stroke-width="7.5"/>
+  <circle cx="128" cy="128" r="20" fill="#FFB800"/>
+</svg>
