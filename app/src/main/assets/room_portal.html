@@ -12,7 +12,7 @@
       --bg: #000000;
       --surface: #0b0c10;
       --elevated: #14161e;
-      --hairline: rgba(255, 255, 255, 0.11);
+      --hairline: rgba(255, 255, 255, 0.10);
       --hairline-strong: rgba(255, 255, 255, 0.18);
       --text: #ffffff;
       --muted: #8e8e93;
@@ -20,6 +20,7 @@
       --amber-soft: #ffd04d;
       --amber-pill-bg: #2e2200;
       --amber-border: rgba(255, 184, 0, 0.36);
+      --graphite: #2c2c2e;
       --green: #30d158;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -36,184 +37,128 @@
       min-height: 100dvh;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0 0 auto 0;
-      height: 280px;
-      background: radial-gradient(60% 70% at 50% -15%, rgba(255, 184, 0, 0.14), transparent 72%);
-      pointer-events: none;
-      z-index: 0;
+    /* Sticky Optical Glass Top Bar (iOS Photos style) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid var(--hairline);
+      padding: calc(env(safe-area-inset-top, 12px) + 10px) 16px 10px;
     }
 
-    .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 720px;
+    .topbar-inner {
+      max-width: 760px;
       margin: 0 auto;
-      padding: calc(env(safe-area-inset-top, 14px) + 14px) 16px calc(env(safe-area-inset-bottom, 20px) + 32px);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
 
-    .header {
-      background: linear-gradient(180deg, #101218 0%, #07080b 100%);
-      border: 1px solid var(--hairline);
-      border-radius: 26px;
-      padding: 16px 18px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+    .top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
 
-    .brand {
+    .title-wrap {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
 
-    .logo-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: #0d0f15;
-      border: 1px solid var(--amber-border);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
     .room-title {
-      font-size: 20px;
-      font-weight: 750;
-      letter-spacing: -0.02em;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .room-meta {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
-    .live-pill {
+    .name-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
+      background: var(--elevated);
+      border: 1px solid var(--hairline);
       border-radius: 9999px;
-      background: rgba(48, 209, 88, 0.12);
-      border: 1px solid rgba(48, 209, 88, 0.28);
-      color: var(--green);
-      font-size: 12px;
-      font-weight: 650;
+      padding: 5px 11px;
       flex-shrink: 0;
     }
 
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
-
-    .controls {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: 24px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .name-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .name-label {
-      font-size: 12.5px;
-      color: var(--muted);
-      padding-left: 6px;
-      white-space: nowrap;
-    }
-
-    .name-input {
-      flex: 1;
-      background: var(--elevated);
-      border: 1px solid var(--hairline);
-      border-radius: 9999px;
-      padding: 9px 14px;
+    .name-pill input {
+      background: transparent;
+      border: 0;
       color: #fff;
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 12.5px;
+      font-weight: 600;
+      width: 72px;
       outline: none;
-    }
-    .name-input:focus { border-color: var(--amber); }
-
-    .action-row {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 10px;
+      text-align: center;
     }
 
-    .pill-btn {
-      appearance: none;
+    .filters {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+
+    .chip {
       border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--muted);
       border-radius: 9999px;
-      padding: 13px 16px;
-      font-size: 14.5px;
-      font-weight: 700;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      transition: transform 0.16s var(--ease), opacity 0.16s var(--ease);
     }
-    .pill-btn:active { transform: scale(0.97); }
-    .pill-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .pill-amber {
-      background: var(--amber);
-      border-color: rgba(255, 255, 255, 0.22);
-      color: #05060a;
-    }
-
-    .pill-ghost {
-      background: var(--elevated);
-      border-color: var(--hairline-strong);
-      color: #ffffff;
-    }
-
-    .pill-amber-tint {
+    .chip.active {
       background: var(--amber-pill-bg);
       border-color: var(--amber-border);
       color: var(--amber-soft);
     }
 
-    .progress-box {
-      display: none;
-      background: var(--elevated);
-      border: 1px solid var(--amber-border);
-      border-radius: 16px;
-      padding: 12px 14px;
+    /* Main Edge-to-Edge Photo Wall */
+    .main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 6px 4px calc(env(safe-area-inset-bottom, 20px) + 96px);
     }
-    .progress-box.show { display: block; }
-    .progress-top {
+
+    .progress-banner {
+      display: none;
+      margin: 6px 10px 10px;
+      padding: 11px 14px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--amber-border);
+    }
+    .progress-banner.show { display: block; }
+    .prog-top {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
     }
-    .progress-metrics { color: var(--amber-soft); font-variant-numeric: tabular-nums; }
+    .prog-metrics { color: var(--amber-soft); font-variant-numeric: tabular-nums; }
     .bar-track {
-      height: 5px;
+      height: 4px;
       border-radius: 9999px;
       background: rgba(255, 255, 255, 0.09);
       overflow: hidden;
@@ -226,49 +171,21 @@
       transition: width 0.12s linear;
     }
 
-    .filters {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 2px 0;
-      scrollbar-width: none;
-    }
-    .filters::-webkit-scrollbar { display: none; }
-
-    .chip {
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      color: var(--muted);
-      border-radius: 9999px;
-      padding: 7px 13px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--amber-pill-bg);
-      border-color: var(--amber-border);
-      color: var(--amber-soft);
-    }
-
     .grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      gap: 3px;
     }
-
-    @media (min-width: 560px) {
-      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 580px) {
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
     }
 
     .tile {
       position: relative;
       aspect-ratio: 1 / 1;
-      border-radius: 16px;
+      border-radius: 8px;
       overflow: hidden;
       background: var(--surface);
-      border: 1px solid var(--hairline);
       cursor: pointer;
     }
 
@@ -282,29 +199,26 @@
     .tile-fallback {
       width: 100%;
       height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      color: var(--amber-soft);
+      display: grid;
+      place-items: center;
+      color: rgba(255, 255, 255, 0.8);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       background: var(--elevated);
     }
 
     .tile-badge {
       position: absolute;
-      left: 6px;
-      bottom: 6px;
-      max-width: calc(100% - 12px);
-      padding: 3px 8px;
+      left: 5px;
+      bottom: 5px;
+      max-width: calc(100% - 10px);
+      padding: 2px 7px;
       border-radius: 9999px;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.62);
       backdrop-filter: blur(8px);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 10.5px;
+      font-weight: 500;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -312,39 +226,96 @@
 
     .tile-like {
       position: absolute;
-      right: 6px;
-      top: 6px;
-      padding: 2px 7px;
+      right: 5px;
+      top: 5px;
+      padding: 2px 6px;
       border-radius: 9999px;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.62);
       color: var(--amber-soft);
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 10.5px;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
     .empty {
-      background: var(--surface);
-      border: 1px dashed rgba(255, 184, 0, 0.32);
+      margin: 18px 12px;
+      padding: 52px 24px;
       border-radius: 24px;
-      padding: 42px 20px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
       text-align: center;
       color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    /* Floating Bottom Glass Pill Dock (iOS 26 Photos style) */
+    .dock-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px calc(env(safe-area-inset-bottom, 16px) + 14px);
+      pointer-events: none;
+    }
+
+    .dock {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px;
+      border-radius: 9999px;
+      background: rgba(14, 15, 20, 0.86);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--hairline-strong);
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 9999px;
+      height: 44px;
+      padding: 0 20px;
       font-size: 14.5px;
-      line-height: 1.5;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.16s var(--ease), opacity 0.16s var(--ease);
+    }
+    .pill-btn:active { transform: scale(0.96); }
+    .pill-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .pill-graphite {
+      background: var(--graphite);
+      color: #ffffff;
+    }
+
+    .pill-amber-tint {
+      background: var(--amber-pill-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-soft);
     }
 
     /* Full-screen Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 50;
-      background: rgba(0, 0, 0, 0.94);
-      backdrop-filter: blur(18px);
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.96);
+      backdrop-filter: blur(20px);
       display: none;
       flex-direction: column;
-      padding: calc(env(safe-area-inset-top, 14px) + 12px) 16px calc(env(safe-area-inset-bottom, 18px) + 16px);
-      gap: 14px;
+      padding: calc(env(safe-area-inset-top, 14px) + 10px) 16px calc(env(safe-area-inset-bottom, 16px) + 16px);
+      gap: 12px;
     }
     .lightbox.open { display: flex; }
 
@@ -365,14 +336,13 @@
     .lb-media img, .lb-media video {
       max-width: 100%;
       max-height: 100%;
-      border-radius: 18px;
-      border: 1px solid var(--hairline);
+      border-radius: 14px;
       object-fit: contain;
     }
 
     .lb-actions {
       display: grid;
-      grid-template-columns: 1fr 1.6fr;
+      grid-template-columns: 1fr 1.5fr;
       gap: 10px;
     }
 
@@ -380,95 +350,78 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="header">
-      <div class="brand">
-        <div class="logo-box" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 108 108" fill="none">
-            <path d="M24 40 L24 28 Q24 24 28 24 L40 24" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-            <path d="M68 24 L80 24 Q84 24 84 28 L84 40" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-            <path d="M24 68 L24 80 Q24 84 28 84 L40 84" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-            <path d="M68 84 L80 84 Q84 84 84 80 L84 68" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-            <circle cx="54" cy="54" r="14" stroke="#FFB800" stroke-width="4.5"/>
-            <circle cx="54" cy="54" r="7.5" fill="#FFB800"/>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="top-row">
+        <div class="title-wrap">
+          <svg width="26" height="26" viewBox="0 0 108 108" fill="none" aria-hidden="true">
+            <circle cx="54" cy="54" r="44" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2.5"/>
+            <path d="M54 14 L70 42 M89 34 L54 34 M89 74 L70 42 M54 94 L38 66 M19 74 L54 74 M19 34 L38 66" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="54" cy="54" r="15" fill="#000" stroke="#FFB800" stroke-width="4"/>
+            <circle cx="54" cy="54" r="5.5" fill="#FFB800"/>
           </svg>
+          <div style="min-width:0">
+            <div class="room-title" id="roomTitle">DropRoom</div>
+            <div class="room-meta" id="roomMeta">Connecting…</div>
+          </div>
         </div>
-        <div style="min-width:0">
-          <div class="room-title" id="roomTitle">DropRoom</div>
-          <div class="room-meta" id="roomMeta">Connecting…</div>
-        </div>
+        <label class="name-pill" title="Your display name">
+          <input id="uploaderName" type="text" maxlength="24" placeholder="Name" />
+        </label>
       </div>
-      <div class="live-pill"><span class="live-dot"></span>Live</div>
-    </header>
+      <div id="filters" class="filters"></div>
+    </div>
+  </header>
 
-    <section class="controls">
-      <div class="name-row">
-        <span class="name-label">Your name</span>
-        <input id="uploaderName" class="name-input" type="text" placeholder="e.g. Maya" maxlength="28" />
+  <main class="main">
+    <div id="progressBox" class="progress-banner">
+      <div class="prog-top">
+        <span id="progLabel">Dropping…</span>
+        <span id="progMetrics" class="prog-metrics"></span>
       </div>
-
-      <input id="mediaPicker" type="file" accept="image/*,video/*" multiple class="hidden" />
-
-      <div class="action-row">
-        <button id="btnDrop" type="button" class="pill-btn pill-amber">+ Drop Photos</button>
-        <a id="btnZip" class="pill-btn pill-ghost" href="/api/album.zip" download>Download All</a>
-      </div>
-
-      <div id="progressBox" class="progress-box">
-        <div class="progress-top">
-          <span id="progLabel">Uploading…</span>
-          <span id="progMetrics" class="progress-metrics"></span>
-        </div>
-        <div class="bar-track"><div id="progFill" class="bar-fill"></div></div>
-      </div>
-    </section>
-
-    <div id="filters" class="filters"></div>
+      <div class="bar-track"><div id="progFill" class="bar-fill"></div></div>
+    </div>
 
     <div id="grid" class="grid"></div>
     <div id="empty" class="empty hidden">
-      <strong>No photos in this room yet.</strong><br/>
-      Tap <strong>+ Drop Photos</strong> above to share original-quality photos &amp; videos with everyone here.
+      No photos yet.<br/>Tap <strong>+ Drop</strong> below to share original-quality photos &amp; videos with everyone in the room.
+    </div>
+  </main>
+
+  <input id="mediaPicker" type="file" accept="image/*,video/*" multiple class="hidden" />
+
+  <div class="dock-wrap">
+    <div class="dock">
+      <a id="btnZip" class="pill-btn pill-graphite" href="/api/album.zip" download>Save All</a>
+      <button id="btnDrop" type="button" class="pill-btn pill-amber-tint">+ Drop</button>
     </div>
   </div>
 
-  <!-- Full-screen Lightbox -->
   <div id="lightbox" class="lightbox">
     <div class="lb-top">
       <div style="min-width:0">
-        <div id="lbUploader" style="font-size:15px;font-weight:700"></div>
-        <div id="lbMeta" style="font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums"></div>
+        <div id="lbUploader" style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+        <div id="lbMeta" style="font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums"></div>
       </div>
-      <button id="lbClose" type="button" class="pill-btn pill-ghost" style="padding:8px 16px;font-size:13.5px">Close</button>
+      <button id="lbClose" type="button" class="pill-btn pill-graphite" style="height:36px;padding:0 15px;font-size:13px">Done</button>
     </div>
     <div id="lbMedia" class="lb-media"></div>
     <div class="lb-actions">
-      <button id="lbLike" type="button" class="pill-btn pill-amber-tint">★ Star</button>
-      <a id="lbSave" class="pill-btn pill-amber" href="#" download>Save Original</a>
+      <button id="lbLike" type="button" class="pill-btn pill-graphite">★ Star</button>
+      <a id="lbSave" class="pill-btn pill-amber-tint" href="#" download>Save Original</a>
     </div>
   </div>
 
   <script>
     const $ = (id) => document.getElementById(id);
-    const state = {
-      items: [],
-      people: [],
-      filter: "ALL",
-      activeItem: null,
-      uploading: false
-    };
+    const state = { items: [], people: [], filter: "ALL", activeItem: null, uploading: false };
 
-    // Persist friendly guest name
     (function initName() {
       const saved = localStorage.getItem("droproom_name");
-      if (saved) {
-        $("uploaderName").value = saved;
-      } else {
+      if (saved) $("uploaderName").value = saved;
+      else {
         const ua = navigator.userAgent || "";
-        if (/iPhone/i.test(ua)) $("uploaderName").value = "iPhone";
-        else if (/iPad/i.test(ua)) $("uploaderName").value = "iPad";
-        else if (/Android/i.test(ua)) $("uploaderName").value = "Android";
-        else $("uploaderName").value = "Guest";
+        $("uploaderName").value = /iPhone/i.test(ua) ? "iPhone" : /iPad/i.test(ua) ? "iPad" : /Android/i.test(ua) ? "Android" : "Guest";
       }
       $("uploaderName").addEventListener("input", () => {
         localStorage.setItem("droproom_name", $("uploaderName").value.trim());
@@ -496,13 +449,8 @@
         const url = `/api/upload?name=${encodeURIComponent(file.name)}&mime=${encodeURIComponent(file.type || "application/octet-stream")}&uploader=${encodeURIComponent(uploader)}`;
         xhr.open("POST", url, true);
         xhr.setRequestHeader("Content-Type", "application/octet-stream");
-        xhr.upload.onprogress = (e) => {
-          if (e.lengthComputable) onProgress(e.loaded);
-        };
-        xhr.onload = () => {
-          if (xhr.status >= 200 && xhr.status < 300) resolve();
-          else reject(new Error("Upload failed (" + xhr.status + ")"));
-        };
+        xhr.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(e.loaded); };
+        xhr.onload = () => (xhr.status >= 200 && xhr.status < 300) ? resolve() : reject(new Error("Upload failed"));
         xhr.onerror = () => reject(new Error("Network error"));
         xhr.send(file);
       });
@@ -520,9 +468,7 @@
       const uploader = ($("uploaderName").value || "Guest").trim() || "Guest";
       const totalBytes = files.reduce((s, f) => s + f.size, 0) || 1;
       const loadedPerFile = new Array(files.length).fill(0);
-      let done = 0;
-      let nextIdx = 0;
-      let lastDraw = 0;
+      let done = 0, nextIdx = 0, lastDraw = 0;
       const t0 = performance.now();
 
       function draw(force) {
@@ -532,21 +478,17 @@
         const sum = loadedPerFile.reduce((a, b) => a + b, 0);
         const pct = Math.min(100, Math.round((sum / totalBytes) * 100));
         const sec = Math.max(0.05, (now - t0) / 1000);
-        $("progLabel").textContent = `Dropping ${Math.min(done + 1, files.length)}/${files.length}…`;
+        $("progLabel").textContent = `Dropping ${Math.min(done + 1, files.length)}/${files.length}`;
         $("progMetrics").textContent = `${pct}% · ${formatBytes(sum / sec)}/s`;
         $("progFill").style.width = pct + "%";
       }
 
       try {
-        const concurrency = Math.min(3, files.length);
-        const workers = Array.from({ length: concurrency }, async () => {
+        const workers = Array.from({ length: Math.min(3, files.length) }, async () => {
           while (nextIdx < files.length) {
             const idx = nextIdx++;
             const f = files[idx];
-            await uploadOne(f, uploader, (loaded) => {
-              loadedPerFile[idx] = Math.min(f.size, loaded);
-              draw(false);
-            });
+            await uploadOne(f, uploader, (loaded) => { loadedPerFile[idx] = Math.min(f.size, loaded); draw(false); });
             loadedPerFile[idx] = f.size;
             done++;
             draw(true);
@@ -554,10 +496,10 @@
         });
         await Promise.all(workers);
         const sec = Math.max(0.05, (performance.now() - t0) / 1000);
-        $("progLabel").textContent = `Dropped ${files.length} item(s)!`;
-        $("progMetrics").textContent = `100% · ${formatBytes(totalBytes / sec)}/s`;
+        $("progLabel").textContent = `Dropped ${files.length} item(s)`;
+        $("progMetrics").textContent = `${formatBytes(totalBytes / sec)}/s`;
         await fetchRoom();
-        setTimeout(() => $("progressBox").classList.remove("show"), 2600);
+        setTimeout(() => $("progressBox").classList.remove("show"), 2400);
       } catch (err) {
         $("progLabel").textContent = err.message || "Upload failed";
       } finally {
@@ -569,6 +511,7 @@
     function renderFilters() {
       const box = $("filters");
       box.innerHTML = "";
+      if (state.people.length <= 1) return;
       const allBtn = document.createElement("button");
       allBtn.className = "chip" + (state.filter === "ALL" ? " active" : "");
       allBtn.textContent = `All (${state.items.length})`;
@@ -588,7 +531,7 @@
       const zip = $("btnZip");
       if (state.filter === "ALL") {
         zip.href = "/api/album.zip";
-        zip.textContent = "Download All";
+        zip.textContent = "Save All";
       } else {
         zip.href = `/api/album.zip?uploader=${encodeURIComponent(state.filter)}`;
         zip.textContent = `Save ${state.filter}'s`;
@@ -596,35 +539,21 @@
     }
 
     function renderGrid() {
-      const filtered = state.filter === "ALL"
-        ? state.items
-        : state.items.filter((it) => it.uploader === state.filter);
-
+      const filtered = state.filter === "ALL" ? state.items : state.items.filter((it) => it.uploader === state.filter);
       $("empty").classList.toggle("hidden", filtered.length > 0);
       const grid = $("grid");
       grid.innerHTML = "";
-
       filtered.forEach((it) => {
         const tile = document.createElement("div");
         tile.className = "tile";
         tile.onclick = () => openLightbox(it);
-
-        if (it.isImage) {
-          tile.innerHTML = `
-            <img src="/api/items/${encodeURIComponent(it.id)}/thumb" loading="lazy" alt="${escapeHtml(it.name)}" />
-            <span class="tile-badge">${escapeHtml(it.uploader)}</span>
-            ${it.likes > 0 ? `<span class="tile-like">★ ${it.likes}</span>` : ""}
-          `;
-        } else {
-          tile.innerHTML = `
-            <div class="tile-fallback">
-              <span style="font-size:22px">${it.isVideo ? "▶" : "📄"}</span>
-              <span>${it.isVideo ? "VIDEO" : "FILE"}</span>
-            </div>
-            <span class="tile-badge">${escapeHtml(it.uploader)}</span>
-            ${it.likes > 0 ? `<span class="tile-like">★ ${it.likes}</span>` : ""}
-          `;
-        }
+        tile.innerHTML = it.isImage
+          ? `<img src="/api/items/${encodeURIComponent(it.id)}/thumb" loading="lazy" alt="${escapeHtml(it.name)}" />
+             <span class="tile-badge">${escapeHtml(it.uploader)}</span>
+             ${it.likes > 0 ? `<span class="tile-like">★ ${it.likes}</span>` : ""}`
+          : `<div class="tile-fallback">${it.isVideo ? "▶ VIDEO" : "FILE"}</div>
+             <span class="tile-badge">${escapeHtml(it.uploader)}</span>
+             ${it.likes > 0 ? `<span class="tile-like">★ ${it.likes}</span>` : ""}`;
         grid.appendChild(tile);
       });
     }
@@ -636,31 +565,23 @@
       $("lbLike").textContent = `★ Star (${item.likes})`;
       $("lbSave").href = `/api/items/${encodeURIComponent(item.id)}/raw`;
       $("lbSave").setAttribute("download", item.name);
-
       const media = $("lbMedia");
-      if (item.isVideo) {
-        media.innerHTML = `<video src="/api/items/${encodeURIComponent(item.id)}/raw" controls playsinline></video>`;
-      } else if (item.isImage) {
-        media.innerHTML = `<img src="/api/items/${encodeURIComponent(item.id)}/raw" alt="${escapeHtml(item.name)}" />`;
-      } else {
-        media.innerHTML = `<div style="color:var(--muted);text-align:center">${escapeHtml(item.name)}<br/>Tap Save Original below</div>`;
-      }
+      media.innerHTML = item.isVideo
+        ? `<video src="/api/items/${encodeURIComponent(item.id)}/raw" controls playsinline></video>`
+        : item.isImage
+          ? `<img src="/api/items/${encodeURIComponent(item.id)}/raw" alt="${escapeHtml(item.name)}" />`
+          : `<div style="color:var(--muted)">${escapeHtml(item.name)}</div>`;
       $("lightbox").classList.add("open");
     }
 
-    $("lbClose").onclick = () => {
-      $("lightbox").classList.remove("open");
-      $("lbMedia").innerHTML = "";
-      state.activeItem = null;
-    };
-
+    $("lbClose").onclick = () => { $("lightbox").classList.remove("open"); $("lbMedia").innerHTML = ""; state.activeItem = null; };
     $("lbLike").onclick = async () => {
       if (!state.activeItem) return;
       const res = await fetch(`/api/items/${encodeURIComponent(state.activeItem.id)}/like`, { method: "POST" });
       if (res.ok) {
-        const data = await res.json();
-        state.activeItem.likes = data.likes;
-        $("lbLike").textContent = `★ Star (${data.likes})`;
+        const d = await res.json();
+        state.activeItem.likes = d.likes;
+        $("lbLike").textContent = `★ Star (${d.likes})`;
         fetchRoom();
       }
     };
@@ -672,8 +593,8 @@
         const data = await res.json();
         $("roomTitle").textContent = data.roomName || "DropRoom";
         document.title = `${data.roomName || "DropRoom"} · DropRoom`;
-        const peopleCount = (data.people || []).length;
-        $("roomMeta").textContent = `${data.totalItems} item${data.totalItems === 1 ? "" : "s"} · ${peopleCount} ${peopleCount === 1 ? "person" : "people"} · ${formatBytes(data.totalBytes || 0)}`;
+        const pCount = (data.people || []).length;
+        $("roomMeta").textContent = `${data.totalItems} item${data.totalItems === 1 ? "" : "s"} · ${pCount} ${pCount === 1 ? "person" : "people"} · ${formatBytes(data.totalBytes || 0)}`;
         state.items = data.items || [];
         state.people = data.people || [];
         renderFilters();
